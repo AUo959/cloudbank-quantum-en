@@ -16,15 +16,16 @@ deploys it to GitHub Pages through `.github/workflows/pages.yml`.
 
 | View | Data source |
 | --- | --- |
-| Aurora | Chat surface |
+| Aurora | Scripted sample conversation: bundled opening messages and canned replies (`src/views/AuroraChatView.tsx`); no model is called |
 | Simulation | Bundled sample data |
 | Forecast | Bundled example forecast (`src/lib/constellation.ts`) |
 | Knowledge | Public `knowledge-index.json` files from the QGIA library and spine repos |
 | Canon Operations | Offline snapshot; synthetic fixture by default (see below) |
 | Network | Bundled constellation topology |
 
-Node status, sync times, and the event feed in `src/lib/constellation.ts` are
-illustrative sample data, not live telemetry.
+Node status, sync times, and the event feed in `src/lib/constellation.ts`, and
+the Aurora chat replies (including their health and sync claims), are
+illustrative sample data, not live telemetry or model output.
 
 ## Running in Spark/Codespaces
 
