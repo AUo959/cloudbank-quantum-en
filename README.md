@@ -1,28 +1,30 @@
-# ✨ Welcome to Your Spark Template
+# Aurora Constellation Command Interface (cloudbank-quantum-en)
 
-You've just launched your brand-new Spark Template Codespace — everything’s fired up and ready for you to explore, build, and create with Spark!
+This repository is the **QUANTUM-VAULT** frontend spoke of the Aurora
+constellation: the analyst workstation and simulation dashboard for Aurora /
+Orion Station. It is a static React + Vite app. Every push to `main` builds and
+deploys it to GitHub Pages through `.github/workflows/pages.yml`.
 
-This template is your blank canvas. It comes with a minimal setup to help you get started quickly with Spark development.
+| Constellation role | Value |
+| --- | --- |
+| Designation | `QUANTUM-VAULT` (`.aurora/constellation.json`) |
+| Upstream | `aurora-cloudbank-symbolic` (CONSTELLATION-PRIME hub), `AuroraOS` (AURORA-RUNTIME) |
+| Portfolio registry | `AUo959/Aurora_ORIONCORE_Directory_Main` `docs/ORION__REGISTRY__AURORA_PORTFOLIO_CANON__v1.0__2026-04-02.md` |
+| Canon authority | `AUo959/CanonRec`; this app only reads offline snapshots and never writes canon |
 
-🚀 What's Inside?
+## Workspace views
 
-- A clean, minimal Spark environment
-- Pre-configured for local development
-- Ready to scale with your ideas
-  
-🧠 What Can You Do?
+| View | Data source |
+| --- | --- |
+| Aurora | Chat surface |
+| Simulation | Bundled sample data |
+| Forecast | Bundled example forecast (`src/lib/constellation.ts`) |
+| Knowledge | Public `knowledge-index.json` files from the QGIA library and spine repos |
+| Canon Operations | Offline snapshot; synthetic fixture by default (see below) |
+| Network | Bundled constellation topology |
 
-Right now, this is just a starting point — the perfect place to begin building and testing your Spark applications.
-
-🧹 Just Exploring?
-No problem! If you were just checking things out and don’t need to keep this code:
-
-- Simply delete your Spark.
-- Everything will be cleaned up — no traces left behind.
-
-📄 License For Spark Template Resources
-
-The Spark Template files and resources from GitHub are licensed under the terms of the MIT license, Copyright GitHub, Inc.
+Node status, sync times, and the event feed in `src/lib/constellation.ts` are
+illustrative sample data, not live telemetry.
 
 ## Running in Spark/Codespaces
 
