@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sidebar } from './components/Sidebar';
+import { SampleDataBanner } from './components/SampleDataBanner';
 import { AuroraChatView } from './views/AuroraChatView';
 import { SimulationView } from './views/SimulationView';
 import { ForecastView } from './views/ForecastView';
@@ -25,7 +26,9 @@ function App() {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-space-bg">
       <Sidebar activeView={activeView} onViewChange={setActiveView} />
-      <main className="flex-1 min-w-0 overflow-hidden">
+      <main className="flex flex-1 min-w-0 flex-col overflow-hidden">
+        <SampleDataBanner />
+        <div className="min-h-0 flex-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeView}
@@ -38,6 +41,7 @@ function App() {
             <ViewComponent />
           </motion.div>
         </AnimatePresence>
+        </div>
       </main>
       {/* Attribution */}
       <div className="fixed bottom-2 right-3 z-50">
