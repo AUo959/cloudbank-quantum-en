@@ -68,6 +68,7 @@ function Evidence({ item, onSelect }: { item: CanonRecord; onSelect: Dispatch<st
   return (
     <section id="canon-record" aria-labelledby="canon-evidence" tabIndex={-1} className="scroll-mt-3 outline-none">
       <h2 id="canon-evidence" className={HEADING}>Evidence and provenance</h2>
+      <p className="mt-1 text-sm text-space-text" aria-live="polite" aria-atomic="true">Selected record: {item.title} ({item.id})</p>
       <dl className="my-3 divide-y divide-space-border border-y border-space-border">
         {fields.map(([label, value]) => (
           <div className="grid grid-cols-[minmax(70px,30%)_minmax(0,1fr)] gap-2 py-2 text-xs" key={label}>
@@ -97,18 +98,25 @@ function ScenarioComparison({ branches }: { branches: CanonSnapshot['branches'] 
   return (
     <section aria-labelledby="canon-branches" className="mt-4 pt-4 border-t border-space-border-bright">
       <h2 id="canon-branches" className={HEADING}>Scenario comparison</h2>
+      <p className="mt-1 text-xs text-space-text-secondary">Replay status and receipt hashes are supplied by the snapshot; this workspace does not independently verify them.</p>
       {branches.length ? (
-        <div className="mt-2.5 overflow-x-auto rounded border border-space-border-bright">
+        <div role="region" aria-label="Scenario comparison results" tabIndex={0} className={cn(FOCUS, 'mt-2.5 overflow-x-auto rounded border border-space-border-bright')}>
           <table className="w-full text-left text-xs" aria-labelledby="canon-branches">
             <thead className="bg-space-surface-2 text-space-text"><tr>
               <th scope="col" className="px-3 py-2">Branch</th><th scope="col" className="px-3 py-2">Seed</th>
               <th scope="col" className="px-3 py-2">Turns</th><th scope="col" className="px-3 py-2">Replay</th>
+              <th scope="col" className="px-3 py-2">Receipt hash</th>
             </tr></thead>
             <tbody>{branches.map((branch) => (
               <tr key={branch.receipt_sha256} className="border-t border-space-border">
                 <th scope="row" className="px-3 py-2 font-medium text-space-text">{branch.name}</th>
                 <td className="px-3 py-2 font-mono">{branch.seed}</td><td className="px-3 py-2 font-mono">{branch.turns}</td>
-                <td className="px-3 py-2 font-mono" title={branch.receipt_sha256}>{branch.replay}</td>
+                <td className="px-3 py-2">
+                  <span className="font-mono">{branch.replay}</span>
+                  {branch.replay === 'MISMATCH' && <p className="mt-1 text-red-300">Replay receipt mismatch reported by snapshot.</p>}
+                  {branch.replay === 'UNVERIFIED' && <p className="mt-1 text-space-text-secondary">Replay not verified by snapshot.</p>}
+                </td>
+                <td className="px-3 py-2 font-mono min-w-[12rem] break-all">{branch.receipt_sha256}</td>
               </tr>
             ))}</tbody>
           </table>
